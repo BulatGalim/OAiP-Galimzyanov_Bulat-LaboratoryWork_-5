@@ -1,0 +1,62 @@
+using System;
+
+class Point
+{
+    public double x{get;set;}
+    public double y { get;set;}
+    
+    public void Read()
+    {
+        Console.WriteLine("Введите Х, Y:");
+        x = Convert.ToDouble(Console.ReadLine());
+        y = Convert.ToDouble(Console.ReadLine());
+    }
+    public void Display()
+    {
+        Console.WriteLine($"({x};{y})");
+    }
+    public void MoveX(double dx)
+    {
+        x += dx;
+    }
+    public void MoveY(double dy)
+    {
+        y += dy;
+    }
+    public double DistanceBegin()
+    {
+        return Math.Sqrt(x * x + y * y);
+    }
+    public double DistanceTo(Point other)
+    {
+        double dx = x - other.x;
+        double dy = y - other.y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
+
+}
+class Program
+{
+    static void Main()
+    {
+        Point p1 = new Point();
+        Point p2 = new Point();
+
+        Console.WriteLine("Точка 1:");
+        p1.Read();
+
+        Console.WriteLine("Точка 2:");
+        p2.Read();
+
+        Console.WriteLine("Точка 1:");
+        p1.Display();
+        Console.WriteLine($"Расстояние до (0,0): {p1.DistanceBegin()}");
+
+        Console.WriteLine("Точка 2:");
+        p2.Display();
+        Console.WriteLine($"Расстояние до (0,0): {p2.DistanceBegin()}");
+
+        Console.WriteLine($"Расстояние между точками: {p1.DistanceTo(p2)}");
+
+    }
+}

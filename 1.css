@@ -1,0 +1,39 @@
+using System;
+
+class Range
+{
+    public double first { get; set; }
+    public double second { get; set; }
+
+    public void Read()
+    {
+        Console.WriteLine("Введите числа: ");
+        first = Convert.ToInt32(Console.ReadLine());
+        second = Convert.ToInt32(Console.ReadLine());
+    }
+    public void Display()
+    {
+        Console.WriteLine($"Диапозон: [{first};{second}]");
+    }
+    public bool RangeCheck(double number)
+    {
+        double min = Math.Min(first, second);
+        double max = Math.Max(first, second);
+        return number >= min && number <= max;
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Range range = new Range();
+        range.Read();
+        Console.WriteLine("Введенный диапозон");
+        range.Display();
+        Console.Write("Введите число для проверки: ");
+        double number = Convert.ToDouble(Console.ReadLine());
+        bool result = range.RangeCheck(number);
+
+        Console.WriteLine($"Результат: число {number} {(result ? "лежит" : "не лежит")} в диапазоне");
+    }
+}
